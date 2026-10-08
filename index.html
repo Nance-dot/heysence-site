@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hey SÉNCE｜美髮設計師專屬的 AI 工作夥伴</title>
+<meta name="description" content="SÉNCE is the AI workspace for hair professionals: client messages and bookings, daily planning, social media, marketing, goals and retail in one place.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E2023'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial' font-size='30' fill='%23D9CCC0' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --porcelain:#F2F3F1;
+    --paper:#FAFAF8;
+    --ink:#1E2023;
+    --ink-soft:#5B5E63;
+    --mist:#DADDDA;
+    --milktea:#B9A595;
+    --milktea-deep:#8C7868;
+    --bubble-them:#FFFFFF;
+    --bubble-draft:#ECE5DE;
+    --latin:"Zen Kaku Gothic New", "Noto Sans TC", system-ui, sans-serif;
+    --cjk:"Noto Sans TC", "Zen Kaku Gothic New", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--porcelain);
+    color:var(--ink);
+    font-family:var(--cjk);
+    font-weight:400;
+    line-height:1.75;
+    letter-spacing:.02em;
+  }
+  a{color:inherit}
+  a:focus-visible{outline:2px solid var(--milktea-deep);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .en{font-family:var(--latin);color:var(--ink-soft);letter-spacing:.01em}
+
+  /* header */
+  header.top{padding:28px 0}
+  header.top .wrap{display:flex;justify-content:space-between;align-items:center}
+  .mark{font-family:var(--latin);font-weight:500;font-size:17px;letter-spacing:.14em;text-decoration:none}
+  .top-contact{font-family:var(--latin);font-size:14px;color:var(--ink-soft);text-decoration:none}
+  .top-contact:hover{color:var(--ink)}
+
+  /* hero */
+  .hero{padding:56px 0 96px}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+  .hero h1{
+    font-family:var(--latin);
+    font-weight:300;
+    font-size:clamp(52px,8vw,96px);
+    line-height:1;
+    letter-spacing:-.01em;
+    margin:0 0 28px;
+  }
+  .hero .lead{font-size:clamp(20px,2.4vw,26px);font-weight:400;line-height:1.5;margin:0 0 10px;letter-spacing:.06em}
+  .hero .lead-en{font-size:17px;margin:0 0 36px;max-width:30em}
+  .hero .note{font-size:15px;color:var(--ink-soft);max-width:28em;margin:0;border-left:2px solid var(--milktea);padding-left:16px}
+
+  /* phone conversation: the one memorable element */
+  .chat{
+    background:var(--paper);
+    border-radius:28px;
+    padding:28px 24px 24px;
+    box-shadow:0 1px 0 var(--mist), 0 30px 60px -30px rgba(30,32,35,.22);
+    max-width:400px;
+    justify-self:end;
+    width:100%;
+  }
+  .chat-head{display:flex;align-items:center;gap:12px;padding-bottom:18px;margin-bottom:20px;border-bottom:1px solid var(--mist)}
+  .avatar{width:36px;height:36px;border-radius:50%;background:var(--milktea);display:grid;place-items:center;color:#fff;font-size:14px;font-weight:500}
+  .chat-head strong{display:block;font-size:15px;font-weight:500}
+  .chat-head span{font-size:12px;color:var(--ink-soft)}
+  .msg{max-width:86%;padding:12px 16px;border-radius:18px;font-size:15px;line-height:1.6;margin-bottom:12px}
+  .msg.them{background:var(--bubble-them);border:1px solid var(--mist);border-bottom-left-radius:6px}
+  .msg.draft{background:var(--bubble-draft);margin-left:auto;border-bottom-right-radius:6px}
+  .draft-meta{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:6px}
+  .draft-meta span{font-size:12px;color:var(--milktea-deep)}
+  .send{
+    font:inherit;font-size:13px;font-weight:500;
+    border:0;border-radius:999px;padding:7px 16px;
+    background:var(--ink);color:var(--paper);cursor:pointer;
+  }
+  .send:focus-visible{outline:2px solid var(--milktea-deep);outline-offset:2px}
+  .send[disabled]{background:var(--milktea-deep);cursor:default}
+  .chat-foot{font-size:12px;color:var(--ink-soft);text-align:center;margin:18px 0 0}
+
+  .draft-wrap{opacity:0;transform:translateY(6px);animation:appear .6s ease .9s forwards}
+  @keyframes appear{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.draft-wrap{animation:none;opacity:1;transform:none}}
+
+  /* what it does */
+  .does{background:var(--paper);padding:96px 0}
+  .does h2,.about h2{font-size:15px;font-weight:500;color:var(--milktea-deep);margin:0 0 40px;letter-spacing:.12em}
+  .does ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+  .does li h3{font-size:22px;font-weight:500;line-height:1.45;margin:0 0 12px;letter-spacing:.04em}
+  .does li p{margin:0;font-size:15px}
+
+  /* about */
+  .about{padding:96px 0}
+  .about .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:64px}
+  .about .body p{margin:0 0 20px;font-size:17px;max-width:34em}
+  .about .body p.en{font-size:15px}
+  .facts{display:flex;gap:48px;margin-top:36px;padding-top:28px;border-top:1px solid var(--mist)}
+  .facts div{font-size:14px;color:var(--ink-soft)}
+  .facts b{display:block;font-family:var(--latin);font-weight:300;font-size:40px;line-height:1.1;color:var(--ink);margin-bottom:4px}
+
+  .sec-title{font-size:15px;font-weight:500;color:var(--milktea-deep);margin:0 0 40px;letter-spacing:.12em}
+  .cta-btn{
+    display:inline-block;margin-top:36px;
+    background:var(--ink);color:var(--paper);text-decoration:none;
+    font-size:15px;font-weight:500;letter-spacing:.06em;
+    padding:14px 28px;border-radius:999px;
+  }
+  .cta-btn:hover{background:#34373b}
+  .cta-btn:focus-visible{outline:2px solid var(--milktea-deep);outline-offset:3px}
+
+  .modules{grid-template-columns:repeat(3,1fr)!important;gap:20px!important}
+  .modules li{border:1px solid var(--mist);border-radius:16px;padding:24px;background:var(--porcelain)}
+  .modules li.live{background:var(--bubble-draft);border-color:var(--milktea)}
+  .modules h3{font-size:19px!important;margin:0 0 10px!important}
+  .modules p{font-size:14px!important}
+  .modules p.en{margin-top:8px!important}
+  .modules .st{display:inline-block;font-size:12px;color:var(--ink-soft);border:1px solid var(--mist);border-radius:999px;padding:2px 10px;margin-bottom:14px;background:var(--paper)}
+  .modules li.live .st{color:var(--paper);background:var(--milktea-deep);border-color:var(--milktea-deep)}
+  .big-sm{font-size:clamp(20px,2.4vw,26px);line-height:1.6;letter-spacing:.04em;margin:0 0 12px}
+
+  /* why */
+  .why{padding:96px 0}
+  .why .big{font-size:clamp(24px,3vw,34px);font-weight:400;line-height:1.55;letter-spacing:.04em;margin:0 0 48px;max-width:22em}
+  .pains{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;border-top:1px solid var(--mist);padding-top:36px}
+  .pains b{display:block;font-family:var(--latin);font-weight:300;font-size:44px;line-height:1.1;margin-bottom:10px}
+  .pains p{margin:0;font-size:15px;color:var(--ink-soft)}
+
+  /* how */
+  .how{padding:96px 0}
+  .how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:step}
+  .how li{counter-increment:step;padding:0 32px 0 0;position:relative}
+  .how li::before{
+    content:counter(step);
+    display:grid;place-items:center;
+    width:40px;height:40px;border-radius:50%;
+    border:1px solid var(--milktea);color:var(--milktea-deep);
+    font-family:var(--latin);font-size:16px;margin-bottom:20px;
+    background:var(--porcelain);position:relative;z-index:1;
+  }
+  .how li::after{content:"";position:absolute;top:20px;left:40px;right:0;height:1px;background:var(--mist)}
+  .how li:last-child::after{display:none}
+  .how h3{font-size:20px;font-weight:500;margin:0 0 10px;letter-spacing:.04em}
+  .how p{margin:0;font-size:15px}
+  .how li.you h3{color:var(--milktea-deep)}
+
+  /* status */
+  .status{background:var(--paper);padding:96px 0}
+  .stages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .stages li{padding:24px;border-radius:16px;border:1px solid var(--mist)}
+  .stages li.now{border-color:var(--milktea);background:var(--bubble-draft)}
+  .stages .tag{font-size:13px;color:var(--ink-soft);display:block;margin-bottom:8px}
+  .stages li.now .tag{color:var(--milktea-deep);font-weight:500}
+  .stages h3{font-size:19px;font-weight:500;margin:0 0 8px}
+  .stages p{margin:0;font-size:14px;color:var(--ink-soft)}
+
+  /* faq */
+  .faq{padding:96px 0}
+  .faq .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:64px}
+  .faq details{border-bottom:1px solid var(--mist);padding:22px 0}
+  .faq details:first-child{border-top:1px solid var(--mist)}
+  .faq summary{cursor:pointer;list-style:none;font-size:18px;font-weight:500;display:flex;justify-content:space-between;gap:16px;letter-spacing:.03em}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:var(--latin);font-weight:300;font-size:24px;line-height:1;color:var(--milktea-deep);transition:transform .2s ease}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq summary:focus-visible{outline:2px solid var(--milktea-deep);outline-offset:4px;border-radius:2px}
+  .faq details p{margin:14px 0 0;font-size:15px;color:var(--ink-soft);max-width:34em}
+
+  /* join */
+  .join{background:var(--ink);color:var(--paper);padding:104px 0;text-align:center}
+  .join h2{font-size:clamp(28px,4vw,42px);font-weight:400;letter-spacing:.06em;margin:0 0 16px}
+  .join p{margin:0 auto;max-width:30em;color:#C9CBCE;font-size:16px}
+  .join .cta-btn{background:var(--milktea);color:var(--ink)}
+  .join .cta-btn:hover{background:#CDBBAC}
+
+  footer{padding:56px 0 64px;border-top:1px solid var(--mist)}
+  footer .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
+  footer a{font-family:var(--latin);font-size:22px;font-weight:400;text-decoration:none;border-bottom:1px solid var(--milktea)}
+  footer a:hover{border-bottom-color:var(--ink)}
+  footer small{font-size:13px;color:var(--ink-soft)}
+
+  @media (max-width:1000px) and (min-width:861px){.modules{grid-template-columns:repeat(2,1fr)!important}}
+  @media (max-width:860px){
+    .hero{padding:24px 0 72px}
+    .hero .wrap,.about .wrap{grid-template-columns:1fr;gap:48px}
+    .chat{justify-self:stretch;max-width:none}
+    .does ul,.pains,.stages{grid-template-columns:1fr;gap:28px}
+    .does,.about,.why,.how,.status,.faq{padding:72px 0}
+    .faq .wrap{grid-template-columns:1fr;gap:24px}
+    .modules{grid-template-columns:1fr!important}
+    .how ol{grid-template-columns:1fr;gap:32px}
+    .how li{padding:0 0 0 60px}
+    .how li::before{position:absolute;left:0;top:0;margin:0}
+    .how li::after{display:none}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .facts{gap:28px}
+    .facts b{font-size:32px}
+    .top-contact{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#">SÉNCE</a>
+    <a class="top-contact" href="mailto:hello@heysence.com">hello@heysence.com</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Hey SÉNCE</h1>
+        <p class="lead">美髮設計師專屬的 AI 工作夥伴</p>
+        <p class="lead-en en">The AI workspace for hair professionals. Clients, bookings, social media, marketing, goals and retail, in one place.</p>
+        <p class="note">第一個上線的是 LINE 客戶與預約管理：每則回覆都先是草稿，你看過、按下送出，才會傳給客人。</p>
+        <a class="cta-btn" href="#join">加入搶先試用名單</a>
+      </div>
+
+      <div class="chat" aria-label="SÉNCE 回覆草稿示意">
+        <div class="chat-head">
+          <div class="avatar" aria-hidden="true">陳</div>
+          <div><strong>陳小姐</strong><span>LINE 官方帳號</span></div>
+        </div>
+        <div class="msg them">請問明天下午可以染髮嗎？想染奶茶色 🙏</div>
+        <div class="draft-wrap">
+          <div class="msg draft">可以喔！明天 13:00 或 14:30 都還有空檔，奶茶色大約 2 小時。您比較方便哪個時間呢？</div>
+          <div class="draft-meta">
+            <span>SÉNCE 草稿</span>
+            <button class="send" type="button" id="sendBtn">確認送出</button>
+          </div>
+        </div>
+        <p class="chat-foot">畫面為示意</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="wrap">
+      <h2 class="sec-title">為什麼要做 SÉNCE</h2>
+      <p class="big">設計師的工作不只是頭髮。回訊息、排預約、經營社群、想活動、顧業績、賣商品，每件事都在不同的 App 裡，手上的剪刀卻沒停過。</p>
+      <div class="pains">
+        <div><b>20+</b><p>每天要親自回的 LINE 訊息，常常拖到下班才回。</p></div>
+        <div><b>6+</b><p>每天切換的工具：LINE、IG、行事曆、廣告後台、設計工具、AI 聊天。</p></div>
+        <div><b style="font-family:var(--cjk);font-size:34px">撞單</b><p>預約記在腦中，只要記錯一次，客人就得等，信任也跟著打折。</p></div>
+      </div>
+      <p class="en" style="margin-top:36px;font-size:15px;max-width:40em">Stylists run a whole business between appointments, across too many apps. Slow replies lose bookings, and schedules kept in memory lead to double bookings.</p>
+    </div>
+  </section>
+
+  <section class="does">
+    <div class="wrap">
+      <h2>六大功能，一個入口</h2>
+      <ul class="modules">
+        <li class="live">
+          <span class="st">測試中</span>
+          <h3>LINE 客戶與預約管理</h3>
+          <p>用你的語氣草擬回覆、依行事曆建議時段、前一天提醒客人。</p>
+          <p class="en">Client messages and bookings on LINE.</p>
+        </li>
+        <li>
+          <span class="st">開發中</span>
+          <h3>今日工作與行程</h3>
+          <p>每天早上告訴你今天的客人、待辦和該先處理的事。</p>
+          <p class="en">Your day at a glance.</p>
+        </li>
+        <li>
+          <span class="st">開發中</span>
+          <h3>社群與品牌經營</h3>
+          <p>從作品照到限動文案，協助你穩定經營 IG 與個人品牌。</p>
+          <p class="en">Social media and personal brand.</p>
+        </li>
+        <li>
+          <span class="st">開發中</span>
+          <h3>行銷企劃</h3>
+          <p>規劃活動、群發訊息與廣告，讓空檔變成預約。</p>
+          <p class="en">Campaigns and promotions.</p>
+        </li>
+        <li>
+          <span class="st">開發中</span>
+          <h3>業績與目標管理</h3>
+          <p>看清楚每月業績、客單價與回流，朝目標一步步前進。</p>
+          <p class="en">Sales and goal tracking.</p>
+        </li>
+        <li>
+          <span class="st">開發中</span>
+          <h3>商品與選物經營</h3>
+          <p>髮品與選物的推薦、上架與銷售，建立工時以外的收入。</p>
+          <p class="en">Retail and product sales.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <h2 class="sec-title">LINE 客戶與預約管理怎麼運作</h2>
+      <ol>
+        <li>
+          <h3>客人傳訊息</h3>
+          <p>照常使用你原本的 LINE 官方帳號，客人不用多裝任何東西。</p>
+        </li>
+        <li>
+          <h3>SÉNCE 打草稿</h3>
+          <p>看懂客人要做什麼項目，對照你的行事曆和價目，寫好回覆。</p>
+        </li>
+        <li class="you">
+          <h3>你確認送出</h3>
+          <p>覺得可以就送出，想改就改。最後決定的永遠是你。</p>
+        </li>
+      </ol>
+      <p class="en" style="margin-top:40px;font-size:15px;max-width:40em">Customers message as usual. SÉNCE drafts a reply using your calendar and price list. You review, edit if needed, and send.</p>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="wrap">
+      <h2>由設計師打造</h2>
+      <div class="body">
+        <p>SÉNCE 由台北美髮設計師 Nance 打造。每天親自回覆客人訊息、自己排預約，知道這些事有多花時間。所以先在自己店裡實際使用、測試，驗證有效後，再提供給同業。</p>
+        <p class="en">SÉNCE is built by Nance, a hair stylist in Taipei. It is currently being tested in his own salon before being offered to other stylists.</p>
+        <div class="facts">
+          <div><b>15</b>年美髮資歷</div>
+          <div><b>5</b>年染髮教學</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="status">
+    <div class="wrap">
+      <h2 class="sec-title">我們的方向</h2>
+      <p class="big-sm">從一個人的日常工作，到一個人的事業成長。<br>最終，為美髮產業建立一個 AI 生態系。</p>
+      <p class="en" style="margin:0 0 40px;font-size:15px">The AI ecosystem for hair professionals, built one stylist at a time.</p>
+      <ol class="stages">
+        <li class="now">
+          <span class="tag">現階段</span>
+          <h3>個人 AI 工作平台</h3>
+          <p>讓每位設計師擁有自己的 AI 工作夥伴。目前在自己店裡實測，接著邀請同業試用。</p>
+        </li>
+        <li>
+          <span class="tag">成長階段</span>
+          <h3>AI 經營生態系</h3>
+          <p>個人版穩定後，串接顧客關係、教育資源、專業知識與商品供應，不必在平台間來回切換。</p>
+        </li>
+        <li>
+          <span class="tag">長期願景</span>
+          <h3>美髮產業生態圈</h3>
+          <p>讓設計師、教育者與品牌，透過 SÉNCE 建立合作關係。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap">
+      <h2 class="sec-title">常見問題</h2>
+      <div>
+        <details>
+          <summary>AI 會自己回覆客人嗎？</summary>
+          <p>不會。SÉNCE 只打草稿，每一則都要你看過、按下送出才會傳出去。</p>
+        </details>
+        <details>
+          <summary>需要換掉現在的 LINE 官方帳號嗎？</summary>
+          <p>不用。SÉNCE 搭配你原本的 LINE 官方帳號使用，客人那邊完全感覺不到差別。</p>
+        </details>
+        <details>
+          <summary>不會用電腦也能用嗎？</summary>
+          <p>SÉNCE 的目標是手機上一個入口就能處理，不用在好幾個 App 之間切換。試用期間我們會一起調整到順手為止。</p>
+        </details>
+        <details>
+          <summary>要多少錢？什麼時候可以用？</summary>
+          <p>目前還在自己店裡實測，方案還沒決定。加入搶先試用名單，開放時會第一個通知你。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="join" id="join">
+    <div class="wrap">
+      <h2>想先試用嗎？</h2>
+      <p>如果你也是每天被訊息追著跑的設計師，寫信給我，簡單說說你一天大約要回幾則訊息，開放試用時會第一個通知你。</p>
+      <a class="cta-btn" href="mailto:hello@heysence.com?subject=%E6%88%91%E6%83%B3%E6%90%B6%E5%85%88%E8%A9%A6%E7%94%A8%20S%C3%89NCE">寫信加入名單</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:hello@heysence.com">hello@heysence.com</a>
+    <small>© 2026 SÉNCE</small>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var b=document.getElementById('sendBtn');
+    if(!b) return;
+    b.addEventListener('click',function(){
+      b.textContent='已送出';
+      b.disabled=true;
+    });
+  })();
+</script>
+</body>
+</html>
