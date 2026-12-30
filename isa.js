@@ -16,6 +16,7 @@
  }
  const sections={
   top:['我是你的私人秘書 Isa。今天想經營品牌，還是先處理客人的訊息？','agency desk quote join'],
+  parallel:['你最想把哪一段時間留給自己？我可以陪你看看問價、排時間和發作品的示範。','desk quote book ig'],
   agency:['赫希想讓人一想到好整理的短髮，就記得她。你希望客人怎麼記住你？','mirror ig desk join'],
   diary:['我陪赫希從遞髮夾忙到核對明天的預約。你想看哪一段？','ig line book mirror'],
   visit:['小苗想約週二染髮。你可以點「接單」，看看赫希在哪裡確認。','book line ig join'],
@@ -31,6 +32,7 @@
   scheduled=false
   const y=innerHeight*.48,at=sectionsList.find(s=>{const r=s.getBoundingClientRect();return r.top<y&&r.bottom>=y})?.id||'join'
   if(current!==at){current=at;open.classList.remove('hello');void open.offsetWidth;open.classList.add('hello')}
+  open.hidden=at==='parallel'
   const h=innerHeight,w=innerWidth,size=open.offsetHeight
   const controls=[...all('main a,main button,main summary,main label,.diary-story span,footer a,.baseline,.snippet')].filter(b=>!b.closest('dialog')&&!b.matches('.diary-story')).map(b=>b.getBoundingClientRect()).filter(r=>r.width&&r.right>w-open.offsetWidth-26&&r.bottom>0&&r.top<h)
   let base=22

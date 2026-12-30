@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
-<meta name="application-version" content="0.21">
+<meta name="application-version" content="0.22">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Hey SÉNCE 是為髮型設計師打造的 AI 經紀公司與私人秘書。忙著做頭髮時，讓 Isa 幫忙處理 LINE 問價和預約，讓看到作品的客人更容易約進店裡。">
 <title>Hey SÉNCE ｜ 髮型設計師的 AI 經紀公司與私人秘書</title>
@@ -12,12 +12,12 @@
 <main>
 <section id="top">
 <div class="heroPic"><img src="06.webp" fetchpriority="high" alt="赫希的黑白短髮特寫"></div>
-<header><a class="logo" href="#top">SÉNCE</a><nav aria-label="主要導覽"><a href="#agency">AI 經紀公司</a><a href="#visit">私人秘書</a><a href="#diary">赫希的一天</a><a href="#story">看案例</a><a href="https://mirror.heysence.com/">鏡前之約</a><a href="#faq">常見問題</a></nav><a class="border" href="#join">搶先試用　↗</a><button id="menu" aria-label="開啟導覽" aria-haspopup="dialog" aria-controls="drawer"><span></span></button></header>
+<header><a class="logo" href="#top">SÉNCE</a><nav aria-label="主要導覽"><a href="#agency">AI 經紀公司</a><a href="#visit">私人秘書</a><a href="#parallel">互動微電影</a><a href="#story">看案例</a><a href="https://mirror.heysence.com/">鏡前之約</a><a href="#faq">常見問題</a></nav><a class="border" href="#join">搶先試用　↗</a><button id="menu" aria-label="開啟導覽" aria-haspopup="dialog" aria-controls="drawer"><span></span></button></header>
 <dialog id="drawer" aria-label="網站導覽"><form method="dialog"><button aria-label="關閉導覽">×</button></form>
 <div class="logo">SÉNCE</div>
-<nav aria-label="行動導覽"><a href="#agency">AI 經紀公司</a><a href="#visit">私人秘書</a><a href="#diary">赫希的一天</a><a href="#day">品牌故事</a><a href="#story">互動案例</a><a href="https://mirror.heysence.com/">鏡前之約</a><a href="#faq">常見問題</a><a href="#join">搶先試用</a></nav></dialog>
+<nav aria-label="行動導覽"><a href="#agency">AI 經紀公司</a><a href="#visit">私人秘書</a><a href="#parallel">互動微電影</a><a href="#day">品牌故事</a><a href="#story">互動案例</a><a href="https://mirror.heysence.com/">鏡前之約</a><a href="#faq">常見問題</a><a href="#join">搶先試用</a></nav></dialog>
 <div class="intro">
-<div class="label"><b aria-hidden="true"></b> FOR HAIR STYLISTS　 /　 髮型設計師專屬</div>
+<a id="watch22" href="#parallel"><span>▶</span> 看微電影　／　赫希的一天</a>
 <h1>你的 <i>AI</i> 經紀公司<br>也是私人秘書</h1>
 <p>讓人看見作品，記住你的名字。</p>
 <p>你專心做頭髮，Isa 回 LINE、排預約。</p>
@@ -42,6 +42,31 @@
 <div class="tracks"><button aria-label="黑白封面"></button><button aria-label="遞髮夾"></button><button aria-label="挑作品"></button><button aria-label="排預約"></button></div>
 <output aria-live="off">01 / 04</output><button id="again" aria-label="從頭重播">↺</button>
 </div>
+</section>
+<section id="parallel" tabindex="-1" aria-label="互動微電影，赫希的一天">
+<div class="rushes" aria-hidden="true">
+<video muted playsinline loop preload="none" poster="05.webp" src="dawn22.mp4"></video>
+<img src="diary.webp" alt="">
+<img src="06.webp" alt="">
+<img src="clip.webp" alt="">
+<img src="04.webp" alt="">
+<img src="phone.webp" alt="">
+<img src="05.webp" alt="">
+<video muted playsinline loop preload="none" poster="diary.webp" src="night22.mp4"></video>
+</div>
+<div class="reelhead">
+<div class="label"><b aria-hidden="true"></b> 赫希的一天　/　情境示範</div>
+<div class="switch22" role="group" aria-label="切換同一時刻的視角">
+<button aria-pressed="true">沒有 SÉNCE</button><button aria-pressed="false">有 SÉNCE</button>
+</div></div>
+<div class="reelbody">
+<div class="reeltype"><time></time><h2></h2><p></p></div>
+<div class="receipt"><small></small><strong></strong></div>
+</div>
+<div class="fade22" hidden><span>SÉNCE</span><h2>你當初成為設計師，<br>是因為喜歡做頭髮。</h2><p>其他的，讓 SÉNCE 陪你。</p><a href="#visit">看 Isa 怎麼接預約　↓</a></div>
+<div class="reelfoot"><button id="run22" aria-label="暫停微電影">Ⅱ</button>
+<div class="hours22" role="group" aria-label="選擇時刻"><button>09:00</button><button>14:00</button><button>19:00</button><button>23:00</button></div>
+<button id="again22" aria-label="從頭重播微電影">↺</button></div>
 </section>
 <section id="agency" tabindex="-1" aria-labelledby="agency-title">
 <div class="campaign">
@@ -158,4 +183,4 @@
   <small>預設問答 · 只在這個頁面處理，請勿輸入客人資料</small>
  </form>
 </dialog>
-<script src="site.js"></script><script src="diary.js"></script><script src="film.js"></script><script src="experience.js"></script><script src="agency.js"></script><script src="visit.js"></script><script src="isa.js"></script></body></html>
+<script src="site.js"></script><script src="diary.js"></script><script src="film.js"></script><script src="experience.js"></script><script src="agency.js"></script><script src="visit.js"></script><script src="parallel.js"></script><script src="isa.js"></script></body></html>

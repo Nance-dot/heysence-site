@@ -484,3 +484,74 @@ html:has(dialog[open]){overflow:hidden}
 }
 #editions .click-stack{height:calc(100% - 28px);margin-top:9px}
 #editions:after{bottom:0;line-height:16px}
+
+/* 0.22 — 赫希的一天 */
+#watch22{gap:11px;letter-spacing:.14em;font-size:13px}
+#watch22 span{display:grid;place-items:center;border-radius:50%;border:1px solid #efaa91;color:#ff9579;width:32px;height:32px;font:11px Arial;padding-left:2px}
+#watch22:hover span{color:#151515;background:#ff9579}
+#companion[hidden],#parallel [hidden]{display:none!important}
+#parallel{position:relative;isolation:isolate;background:#100f0f;height:100svh;min-height:600px;overflow:hidden;color:#fffaf2;display:flex;flex-direction:column;justify-content:space-between;padding:4svh 7vw 3svh;--accent:#f4f1eb;--line:#ffffff62}
+#parallel.with22{--accent:#ffb18e;background:#241b15}
+.rushes,.rushes:after,.rushes>*{position:absolute;inset:0;width:100%;height:100%}
+.rushes{z-index:-2;overflow:hidden;left:30%;width:70%;mask-image:linear-gradient(90deg,transparent,#000 38%)}
+.rushes>*{object-fit:cover;object-position:50% 38%;opacity:0;transition:opacity .85s}
+.rushes>.current22{opacity:1}
+.rushes>*:nth-child(odd){filter:grayscale(1) brightness(.8)}
+.rushes:after{content:"";background:linear-gradient(180deg,#08060488,transparent 25%,transparent 53%,#100e0cc7 93%)}
+.reelhead,.reelfoot,.hours22,.switch22{display:flex;align-items:center}
+.reelhead,.reelfoot{justify-content:space-between;gap:22px}
+.reelhead{position:relative;z-index:2}
+.switch22{background:#09080687;backdrop-filter:blur(13px);border:1px solid var(--line);border-radius:40px;padding:3px}
+.switch22 button{width:136px;border-radius:30px;font-size:14px}
+.switch22 button[aria-pressed=true]{color:#151210;background:var(--accent)}
+.reelbody{width:47%;max-width:730px}
+.reeltype time{font:clamp(78px,min(10vw,17svh),192px)/.95 ital;letter-spacing:-.035em;color:var(--accent)}
+#parallel h2{font:400 clamp(30px,3.6vw,78px)/1.3 ser,serif;letter-spacing:-.045em;margin:2vh 0}
+.reeltype p{font-size:clamp(16px,1.3vw,25px);max-width:23em;color:#eee6de;line-height:1.65;min-height:3.3em}
+.receipt{margin-top:4vh;border-left:2px solid var(--accent);padding:14px 21px;background:linear-gradient(105deg,#ffffff18,#ffffff06);backdrop-filter:blur(12px);width:max-content;max-width:100%}
+.receipt small,.receipt strong{display:block}
+.receipt small{color:var(--accent);font-size:12px}
+.receipt strong{font-size:clamp(16px,1.28vw,21px);font-weight:400;line-height:1.52;margin-top:5px}
+.hours22{flex:1;gap:1.2vw}
+.hours22 button{position:relative;flex:1;font:16px logo;letter-spacing:.09em;color:#fff9}
+.hours22 button:before{position:absolute;left:0;top:0;content:"";width:100%;height:2px;background:linear-gradient(to right,var(--accent) var(--pct),#fff4 var(--pct))}
+.hours22 button[aria-pressed=true]{color:var(--accent)}
+.reelfoot>button{width:44px;font:21px Arial}
+#again22{font-size:27px}
+#parallel.end22{background:black}
+.fade22{align-self:center;text-align:center}
+.fade22 span{font:32px logo;letter-spacing:-.08em}
+.fade22 p{font-size:clamp(18px,1.65vw,33px);letter-spacing:.04em;color:#fac7a9}
+.fade22 a{border-bottom:1px solid #fff7;font-size:14px;margin-top:5svh}
+@media(max-width:800px),(max-aspect-ratio:4/5){
+ #watch22{font-size:11px}
+ #parallel{padding:3svh 5.5vw 1.8svh;min-height:560px}
+ .rushes{left:0;width:100%;height:80%;mask-image:linear-gradient(#000 55%,transparent)}
+ .rushes:after{background:linear-gradient(#070503ac,transparent 37%,#09070511 48%,#090503dc 94%)}
+ .reelhead{flex-direction:column;gap:1.4svh}
+ .switch22 button{width:min(37vw,160px);font-size:13px;min-height:40px}
+ .reelbody{width:100%;margin-top:auto;margin-bottom:4svh}
+ .reeltype time{font-size:min(19vw,10svh)}
+ #parallel h2{font-size:min(7.65vw,4.2svh);margin:1.2svh 0}
+ .reeltype p{font-size:clamp(14px,3.9vw,19px);min-height:3.2em}
+ .receipt{padding:10px 13px;margin-top:1.8svh;width:100%}
+ .receipt strong{font-size:clamp(14px,3.65vw,19px)}
+ .receipt small{font-size:10px}
+ .reelfoot{gap:3px}
+ .hours22 button{font-size:13px;letter-spacing:.04em}
+ .rushes>*:nth-child(7){object-position:50% 15%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .cut22 .reeltype>*{animation:type22 .88s cubic-bezier(.2,.66,.22,1) both}
+ .cut22 .reeltype h2{animation-delay:.13s}
+ .cut22 .reeltype p{animation-delay:.3s}
+ .cut22 .receipt{animation:type22 .75s .68s both}
+ .cut22 .rushes img.current22{animation:focus22 6.1s ease-out both}
+ .freeze22 .rushes img.current22{animation-play-state:paused}
+ .end22 .fade22>*{animation:type22 1.35s .45s both}
+ .end22 .fade22 p{animation-delay:1.6s}
+ .end22 .fade22 a{animation-delay:2.4s}
+ @keyframes type22{from{transform:translateY(15px);opacity:0;filter:blur(6px)}}
+ @keyframes focus22{from{scale:1.09}to{scale:1}}
+}
+@media(prefers-reduced-motion:reduce){.rushes>*{transition:none}}
