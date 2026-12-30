@@ -4,6 +4,19 @@
  const play=$('#play'),intro=$('.intro')
  let position=0,elapsed=0,last=0,offscreen=false,paused=reduced.matches,raf
  const duration=6000
+ const video=$('#liveShot'),shot=video.closest('article')
+ let running=false
+ function media(reset=false){
+  if(reset){
+   video.pause()
+   shot.classList.remove('ready')
+   if(video.readyState)video.currentTime=0
+  }
+  if(position!==2||!running){video.pause();return}
+  if(!video.error&&!video.ended)video.play().catch(()=>{})
+ }
+ video.onplaying=()=>{if(position===2&&running)shot.classList.add('ready')}
+ video.onerror=()=>shot.classList.remove('ready')
  function paint(){
   tracks.forEach((t,i)=>{
    t.style.setProperty('--progress',i<position?1:i===position?elapsed/duration:0)
@@ -14,6 +27,7 @@
   if(!paused)root.classList.remove('manual')
   position=i;elapsed=0;last=0
   scenes.forEach((scene,k)=>scene.hidden=i!==k+1)
+  media(true)
   intro.inert=i!==0
   root.classList.toggle('playing',i!==0)
   $('.baseline output').textContent='0'+(i+1)+' / 04'
@@ -29,13 +43,15 @@
  function sync(){
   cancelAnimationFrame(raf);last=0
   const stop=paused||offscreen||document.hidden||!!$('dialog[open]')
+  running=!stop
+  media()
   root.classList.toggle('still',stop)
   play.textContent=paused?'▶':'Ⅱ'
   play.setAttribute('aria-label',paused?'開始播放':'暫停播放')
   if(!stop)raf=requestAnimationFrame(tick)
  }
  play.onclick=()=>{paused=!paused;sync()}
- tracks.forEach((t,i)=>t.onclick=()=>{paused=true;root.classList.add('manual');jump(i);sync()})
+ tracks.forEach((t,i)=>t.onclick=()=>{paused=i!==2||reduced.matches;root.classList.add('manual');jump(i);sync()})
  $('#again').onclick=()=>{paused=false;jump(0);sync()}
  all('[data-open]').forEach(btn=>btn.onclick=()=>{
   paused=true;sync()

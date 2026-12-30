@@ -195,9 +195,9 @@ html:has(dialog[open]){overflow:hidden}
 /* Opening sequence */
 #top header{z-index:3}
 #top{min-height:640px}
-#film article,#film article:after,#film img{position:absolute;inset:0}
+#film article,#film article:after,#film :is(img,video){position:absolute;inset:0}
 #film article{background:#10110f;animation:curtain .75s cubic-bezier(.2,.7,.1,1) both;overflow:hidden}
-#film img{left:auto;width:65%;height:100%;object-position:50% 58%;mask-image:linear-gradient(90deg,transparent,#000 28%);animation:camera 6.6s ease-out both}
+#film :is(img,video){left:auto;width:65%;height:100%;object-position:50% 58%;mask-image:linear-gradient(90deg,transparent,#000 28%);animation:camera 6.6s ease-out both}
 #film article:after{content:'';background:linear-gradient(#0008,transparent 18%,transparent 77%,#000a);pointer-events:none}
 .caption{position:absolute;left:8%;top:50%;transform:translateY(-47%);z-index:1}
 .stamp{font:italic clamp(26px,3.5vw,70px) Georgia;color:#f4907a;animation:up .6s .3s both}
@@ -240,7 +240,7 @@ html:has(dialog[open]){overflow:hidden}
  #join label:has(:checked){animation:messageIn .4s both}
 }
 @media(max-width:760px),(max-aspect-ratio:4/5){
- #film img{width:100%;height:72%;mask-image:linear-gradient(#000 58%,transparent 100%);object-position:50% 42%}
+ #film :is(img,video){width:100%;height:72%;mask-image:linear-gradient(#000 58%,transparent 100%);object-position:50% 42%}
  .caption{top:auto;bottom:max(62px,8svh);left:6%;right:6%;transform:none;text-shadow:0 1px 12px #000a}
  .stamp{font-size:clamp(24px,3.4svh,38px);color:#ffc0ac}
  .stamp small{font-size:10px}
@@ -272,3 +272,9 @@ html:has(dialog[open]){overflow:hidden}
  .staggered-text span{opacity:1!important;transform:none!important;filter:none!important}
 }
 @media(max-width:360px){.caption h2{font-size:7.8vw}.caption{bottom:56px}}
+
+#liveShot{object-fit:cover;opacity:0;transition:opacity .28s;pointer-events:none}
+#film article.ready #liveShot{opacity:1}
+#film article.ready img{opacity:0}
+#mirror .line{color:#151515}
+#mirror .line:hover{color:#913226}
