@@ -19,12 +19,13 @@
  video.onerror=()=>shot.classList.remove('ready')
  function paint(){
   tracks.forEach((t,i)=>{
-   t.style.setProperty('--progress',i<position?1:i===position?elapsed/duration:0)
+   t.style.setProperty('--progress',i<position?1:i===position?elapsed/(position===0?9000:duration):0)
    if(t.getAttribute('aria-current')!==String(i===position))t.setAttribute('aria-current',String(i===position))
   })
  }
  function jump(i){
   if(!paused)root.classList.remove('manual')
+  if(i===0)window.dispatchEvent(new Event("reprint"))
   position=i;elapsed=0;last=0
   scenes.forEach((scene,k)=>scene.hidden=i!==k+1)
   media(true)
@@ -36,7 +37,7 @@
  function tick(now){
   if(last)elapsed+=Math.min(100,now-last)
   last=now
-  if(elapsed>=duration)jump((position+1)%4)
+  if(elapsed>=(position===0?9000:duration))jump((position+1)%4)
   paint()
   raf=requestAnimationFrame(tick)
  }

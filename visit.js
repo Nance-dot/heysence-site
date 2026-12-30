@@ -38,6 +38,7 @@
  document.addEventListener('visibilitychange',schedule)
  new IntersectionObserver(([entry])=>{
   visible=entry.intersectionRatio>=.55
+  if(visible)section.classList.add("screen-in")
   schedule()
  },{threshold:[0,.55]}).observe(screen)
  show(0)
